@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Plus, UsersRound } from "lucide-react";
 import Button from "../../components/common/Button.jsx";
 import Header from "../../components/layout/Header.jsx";
 import Loader from "../../components/common/Loader.jsx";
@@ -20,6 +20,7 @@ export default function MarkAttendance() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [saved, setSaved] = useState("");
+  const selectedDepartment = departments.find((department) => String(department.id) === departmentId);
 
   useEffect(() => {
     let active = true;
@@ -100,7 +101,7 @@ export default function MarkAttendance() {
 
   return (
     <div className="module-page">
-      <Header title="Mark Attendance" description="Record attendance for the active students in your institution." actions={<Link className="button button-outline" to="/attendance"><ArrowLeft size={15} />Back to attendance</Link>} />
+      <Header title="Mark Attendance" description="Record attendance for the active students in your institution." actions={<><Link className="button button-primary" to={`/students/new${departmentId ? `?departmentId=${departmentId}` : ""}`}><Plus size={15} />Add Student</Link><Link className="button button-outline" to="/attendance"><ArrowLeft size={15} />Back to attendance</Link></>} />
       <section className="panel data-panel">
         <div className="data-toolbar">
           <div><strong>Student attendance</strong><span>{students.length} students</span></div>
@@ -124,7 +125,7 @@ export default function MarkAttendance() {
                       <td><input aria-label={`Remarks for ${student.name}`} value={student.remarks} maxLength={500} onChange={(event) => updateStudent(student.studentId, "remarks", event.target.value)} /></td>
                     </tr>
                   ))}
-                  {!students.length && <tr><td className="empty-table" colSpan="5">No active students are available for this date.</td></tr>}
+                  {!students.length && <tr><td colSpan="5"><div className="attendance-empty-state"><span><UsersRound size={23} /></span><strong>No active students in this department</strong><p>{selectedDepartment ? `${selectedDepartment.name} has no active students to mark for this date.` : "Choose a department with active students, or add a student first."}</p><div><Link className="button button-primary" to={`/students/new${departmentId ? `?departmentId=${departmentId}` : ""}`}><Plus size={15} />Add Student</Link><Link className="button button-outline" to="/students">View students</Link></div></div></td></tr>}
                 </tbody>
               </table>
             </div>

@@ -107,9 +107,16 @@ export default function Timetable() {
 
   const dayEntries = entries.filter((entry) => Number(entry.dayOfWeek) === selectedDay);
 
+  function toggleForm() {
+    const opening = !showForm;
+    setShowForm(opening);
+    setError("");
+    setSaved("");
+  }
+
   return (
     <div className="module-page">
-      <Header title="Timetable" description="Plan and manage class schedules stored in your institution backend." actions={<Button type="button" onClick={() => { setShowForm((open) => !open); setError(""); setSaved(""); }}><Plus size={16} />{showForm ? "Cancel" : "Add class"}</Button>} />
+      <Header title="Timetable" description="Plan and manage class schedules stored in your institution backend." actions={<Button type="button" onClick={toggleForm}><Plus size={16} />{showForm ? "Cancel" : "Add class"}</Button>} />
       {error && <p className="form-error" role="alert">{error}</p>}
       {saved && <p className="form-success" role="status">{saved}</p>}
       {showForm && <form className="panel entity-form" onSubmit={submitEntry}>
@@ -117,6 +124,7 @@ export default function Timetable() {
         <div className="form-grid">
           <label>Department<select value={departmentId} onChange={(event) => setDepartmentId(event.target.value)} required><option value="" disabled>Select department</option>{departments.map((department) => <option key={department.id} value={department.id}>{department.code} · {department.name}</option>)}</select></label>
           <label>Section<select key={departmentId} name="sectionId" required disabled={!sections.length} defaultValue=""><option value="" disabled>Select section</option>{sections.map((section) => <option key={section.id} value={section.id}>{section.name}</option>)}</select></label>
+          <label>Staff name<input name="instructorName" maxLength={120} placeholder="Enter staff name..." /></label>
           <label>Subject<input name="subject" required maxLength={120} /></label>
           <label>Day<select name="dayOfWeek" required defaultValue={String(selectedDay)}>{days.map((day) => <option key={day.value} value={day.value}>{day.name}</option>)}</select></label>
           <label>Start time<input name="startTime" type="time" required /></label>
@@ -132,7 +140,7 @@ export default function Timetable() {
           {dayEntries.map((entry, index) => <article className="schedule-row" key={entry.id}>
             <span className="schedule-time"><Clock3 size={15} />{showTime(entry.startTime)} – {showTime(entry.endTime)}</span>
             <span className={`schedule-color ${tones[index % tones.length]}`} />
-            <span className="schedule-course"><strong>{entry.subject}</strong><small>{entry.departmentName} · {entry.sectionName}{entry.room ? ` · ${entry.room}` : ""}{entry.instructorName ? ` · ${entry.instructorName}` : ""}</small></span>
+            <span className="schedule-course"><strong>{entry.subject}</strong><small>{entry.departmentName} · {entry.sectionName}{entry.room ? ` · ${entry.room}` : ""} · Staff: {entry.instructorName || "Not assigned"}</small></span>
             <button type="button" className="icon-button" aria-label={`Delete ${entry.subject}`} onClick={() => removeEntry(entry.id)}><Trash2 size={16} /></button>
           </article>)}
           {!dayEntries.length && <p className="empty-table">No classes are scheduled for {days.find((day) => day.value === selectedDay)?.name}.</p>}

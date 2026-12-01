@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import EntityForm from "../../components/common/EntityForm.jsx";
 import Loader from "../../components/common/Loader.jsx";
 import { getDepartmentSections, getDepartments, getModuleRecord } from "../../utils/recordRepository.js";
 
 export default function StudentForm({ recordId }) {
+  const location = useLocation();
   const [departments, setDepartments] = useState([]);
   const [sections, setSections] = useState([]);
   const [initialValues, setInitialValues] = useState(null);
@@ -19,7 +21,9 @@ export default function StudentForm({ recordId }) {
     async function loadFormData() {
       const [items, record] = await Promise.all([getDepartments(), recordId ? getModuleRecord("Students", recordId) : Promise.resolve(null)]);
       const values = record?.values || {};
-      const selectedDepartmentId = String(values.departmentId || "");
+      const requestedDepartmentId = new URLSearchParams(location.search).get("departmentId");
+      const requestedDepartment = items.find((department) => String(department.id) === requestedDepartmentId);
+      const selectedDepartmentId = String(values.departmentId || requestedDepartment?.id || "");
       const sectionItems = selectedDepartmentId ? await getDepartmentSections(selectedDepartmentId) : [];
       if (!active) return;
       setDepartments(items.map(({ id, code, name }) => ({ value: String(id), label: `${code} · ${name}` })));
@@ -27,14 +31,14 @@ export default function StudentForm({ recordId }) {
       setDepartmentId(selectedDepartmentId);
       setSectionId(String(values.sectionId || ""));
       setSectionsLoadedFor(selectedDepartmentId);
-      setInitialValues(values);
+      setInitialValues({ ...values, departmentId: selectedDepartmentId });
     }
 
     loadFormData().catch((requestError) => {
       if (active) setError(requestError.response?.data?.message || "Could not load student form data.");
     });
     return () => { active = false; };
-  }, [recordId]);
+  }, [recordId, location.search]);
 
   useEffect(() => {
     if (!departmentId) {
@@ -77,6 +81,7 @@ export default function StudentForm({ recordId }) {
       label: "Department",
       type: "select",
       options: departments,
+      value: departmentId,
       onChange: (event) => {
         setDepartmentId(event.target.value);
         setSectionId("");

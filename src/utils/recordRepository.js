@@ -230,6 +230,7 @@ export function saveTimetableEntry(values) {
       sectionId: Number(values.sectionId),
       dayOfWeek: Number(values.dayOfWeek),
       instructorId: values.instructorId ? Number(values.instructorId) : null,
+      instructorName: values.instructorName?.trim() || null,
     },
   });
 }
