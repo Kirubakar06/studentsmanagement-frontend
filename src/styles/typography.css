@@ -1,0 +1,364 @@
+body {
+  font-size: 14px;
+}
+
+.institution-switch strong,
+.sidebar-admin strong {
+  font-size: 12px;
+}
+
+.institution-switch small,
+.sidebar-admin small,
+.brand-copy small,
+.premium-card > span > small {
+  font-size: 10px;
+}
+
+.nav-section-title {
+  font-size: 11px;
+}
+
+.nav-link {
+  font-size: 13px;
+}
+
+.nav-badge,
+.premium-card > span > strong {
+  font-size: 11px;
+}
+
+.nav-submenu a,
+.premium-card p,
+.premium-card button {
+  font-size: 12px;
+}
+
+.premium-label {
+  font-size: 10px;
+}
+
+.topbar-greeting > span,
+.profile-trigger small,
+.search-results > button small,
+.notification-item small,
+.popover-heading small,
+.profile-popover-user small {
+  font-size: 11px;
+}
+
+.topbar-greeting strong {
+  font-size: 15px;
+}
+
+.global-search input,
+.search-results > button > span,
+.search-empty,
+.profile-trigger strong,
+.notification-item strong,
+.popover-footer,
+.profile-popover > a,
+.profile-popover > button {
+  font-size: 12px;
+}
+
+.global-search kbd,
+.notification-trigger i {
+  font-size: 10px;
+}
+
+.search-results > p,
+.profile-popover-user strong {
+  font-size: 11px;
+}
+
+.popover-heading strong {
+  font-size: 14px;
+}
+
+.popover-heading a {
+  font-size: 11px;
+}
+
+.page-heading h1 {
+  font-size: 24px;
+}
+
+.page-heading > div > p {
+  font-size: 13px;
+}
+
+.breadcrumbs,
+.button {
+  font-size: 12px;
+}
+
+.panel-heading h2 {
+  font-size: 15px;
+}
+
+.panel-heading p,
+.subtle-link {
+  font-size: 12px;
+}
+
+.loading-state {
+  font-size: 14px;
+}
+
+.welcome-eyebrow {
+  font-size: 10px;
+}
+
+.welcome-copy h2 {
+  font-size: clamp(24px, 2.4vw, 30px);
+}
+
+.welcome-copy > p,
+.welcome-copy > div > p {
+  font-size: 14px;
+}
+
+.welcome-date {
+  font-size: 12px;
+}
+
+.kpi-title,
+.kpi-information .kpi-title {
+  font-size: 12px;
+}
+
+.kpi-value-row > strong {
+  font-size: clamp(20px, 1.8vw, 25px);
+}
+
+.kpi-value {
+  font-size: clamp(19px, 1.65vw, 23px);
+}
+
+.growth-pill,
+.kpi-information .growth-pill {
+  font-size: 10px;
+}
+
+.kpi-period {
+  font-size: 10px;
+}
+
+.select-wrap select {
+  font-size: 11px;
+}
+
+.donut-center strong {
+  font-size: 23px;
+}
+
+.donut-center span,
+.student-total span,
+.student-legend-row > span,
+.student-legend-row > strong,
+.student-legend-row small,
+.chart-caption,
+.chart-callout,
+.positive-change,
+.chart-tooltip strong,
+.chart-tooltip span,
+.fee-chart-center small,
+.fee-summary > div > span,
+.fee-extra {
+  font-size: 11px;
+}
+
+.student-total strong {
+  font-size: 20px;
+}
+
+.chart-callout strong,
+.fee-summary > div > strong,
+.fee-extra strong {
+  font-size: 12px;
+}
+
+.fee-chart-center strong {
+  font-size: 26px;
+}
+
+.fee-chart-center strong span {
+  font-size: 15px;
+}
+
+.fee-details-button {
+  font-size: 11px;
+}
+
+.activity-copy strong,
+.performer-details strong,
+.performer-score > strong,
+.action-tile {
+  font-size: 11px;
+}
+
+.activity-copy small,
+.activity-row time,
+.performer-details small,
+.rank-badge {
+  font-size: 10px;
+}
+
+.activity-row {
+  min-height: 31px;
+}
+
+.performer-row {
+  min-height: 42px;
+}
+
+.action-tile {
+  min-height: 48px;
+}
+
+.dashboard-footer {
+  font-size: 10px;
+}
+
+.data-toolbar > div strong {
+  font-size: 14px;
+}
+
+.data-toolbar > div span,
+.status-pill {
+  font-size: 10px;
+}
+
+.table-search input,
+.data-table td {
+  font-size: 12px;
+}
+
+.data-table th {
+  font-size: 10px;
+}
+
+.form-section-title > span {
+  font-size: 11px;
+}
+
+.form-section-title h2,
+.report-summary h2 {
+  font-size: 16px;
+}
+
+.form-section-title p,
+.form-grid label,
+.auth-card form > label,
+.form-grid input,
+.form-grid select,
+.form-grid textarea {
+  font-size: 13px;
+}
+
+.student-detail-card h2 {
+  font-size: 21px;
+}
+
+.student-detail-card p,
+.student-detail-meta span {
+  font-size: 12px;
+}
+
+.eyebrow {
+  font-size: 10px;
+}
+
+.detail-score {
+  font-size: 13px;
+}
+
+.timetable-toolbar > strong,
+.day-tabs button,
+.schedule-course strong {
+  font-size: 12px;
+}
+
+.day-tabs small,
+.schedule-time,
+.schedule-course small,
+.schedule-day {
+  font-size: 10px;
+}
+
+.report-stat small,
+.report-summary p,
+.report-stat > span:last-child,
+.report-bar-caption {
+  font-size: 12px;
+}
+
+.report-stat > strong {
+  font-size: 22px;
+}
+
+.auth-brand {
+  font-size: 18px;
+}
+
+.auth-card h1 {
+  font-size: 24px;
+}
+
+.auth-card > p,
+.auth-input input,
+.auth-options,
+.form-error {
+  font-size: 13px;
+}
+
+.auth-footer,
+.auth-back {
+  font-size: 11px;
+}
+
+.modal-card h2 {
+  font-size: 17px;
+}
+
+.recharts-cartesian-axis-tick-value {
+  font-size: 11px;
+}
+
+@media (max-width: 620px) {
+  .page-heading h1 {
+    font-size: 22px;
+  }
+
+  .welcome-copy h2 {
+    font-size: 22px;
+  }
+
+  .welcome-copy > p,
+  .welcome-copy > div > p {
+    font-size: 12px;
+  }
+
+  .welcome-date {
+    font-size: 10px;
+  }
+
+  .kpi-value-row > strong,
+  .kpi-value {
+    font-size: 19px;
+  }
+
+  .activity-row time {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .welcome-copy h2 {
+    font-size: 19px;
+  }
+
+  .kpi-value {
+    font-size: 17px;
+  }
+}

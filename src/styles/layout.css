@@ -1,0 +1,4 @@
+.app-shell { min-height: 100vh; }
+.main-area { min-height: 100vh; margin-left: 258px; }
+.topbar { position: sticky; z-index: 15; top: 0; display: flex; height: 76px; align-items: center; justify-content: space-between; gap: 18px; padding: 0 35px; border-bottom: 1px solid #edeff5; background: #ffffffed; backdrop-filter: blur(16px); }
+.page-content { width: 100%; max-width: 1680px; margin: 0 auto; padding: 26px 35px 20px; }

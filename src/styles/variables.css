@@ -1,0 +1,15 @@
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #242744;
+  background: #f7f8fc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --ink: #242744;
+  --muted: #8d91a8;
+  --border: #eceef5;
+  --purple: #7657e8;
+  --navy: #171d3a;
+  --surface: #fff;
+  --page: #f7f8fc;
+}

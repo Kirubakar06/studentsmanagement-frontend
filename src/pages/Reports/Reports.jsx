@@ -1,0 +1,7 @@
+import { Activity, ArrowDownToLine, GraduationCap, Wallet } from "lucide-react";
+import Header from "../../components/layout/Header.jsx";
+import Button from "../../components/common/Button.jsx";
+
+export default function Reports() {
+  return <div className="module-page"><Header title="Reports & Analytics" description="Institution-wide insights to help you make informed decisions." actions={<Button variant="outline"><ArrowDownToLine size={15} />Download report</Button>} /><div className="report-stat-grid"><article className="panel report-stat"><span className="report-icon report-blue"><GraduationCap size={19} /></span><small>Student growth</small><strong>+12.5%</strong><span>Compared to last year</span></article><article className="panel report-stat"><span className="report-icon report-green"><Activity size={19} /></span><small>Avg. attendance</small><strong>92.8%</strong><span>Across all departments</span></article><article className="panel report-stat"><span className="report-icon report-purple"><Wallet size={19} /></span><small>Fee collection</small><strong>₹12.5L</strong><span>78% of annual target</span></article></div><section className="panel report-summary"><h2>Academic performance summary</h2><p>Students are performing well this semester. Attendance is up 3.2% and fee collection is on track to meet the annual target.</p><div className="report-bar"><span style={{ width: "78%" }} /></div><div className="report-bar-caption"><span>Overall institution health</span><strong>78 / 100</strong></div></section></div>;
+}
